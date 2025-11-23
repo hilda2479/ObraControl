@@ -1,0 +1,262 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================================
+   VARIABLES GLOBALES
+================================ */
+:root {
+    --oc-rust: #B85C38;
+    --oc-rust-dark: #8C452A;
+    --oc-gray: #333C45;
+    --oc-light-gray: #f8f8f8;
+    --oc-dark-steel: #2c343b;
+
+    --sidebar-width-expanded: 250px;
+    --sidebar-width-collapsed: 80px;
+}
+
+/* ================================
+   SIDEBAR INDUSTRIAL
+================================ */
+.oc-sidebar {
+    width: var(--sidebar-width-expanded);
+    background-color: var(--oc-dark-steel);
+    position: fixed;
+    height: 100%;
+    top: 0;
+    left: 0;
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.3);
+    z-index: 30;
+    transition: width 0.3s ease-in-out;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidebar-collapsed .oc-sidebar {
+    width: var(--sidebar-width-collapsed);
+}
+
+.sidebar-header {
+    background-color: var(--oc-gray);
+    padding: 15px 10px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    position: relative;
+}
+
+.sidebar-collapsed .sidebar-header {
+    justify-content: center;
+}
+
+.sidebar-logo {
+    width: 150px;
+    transition: all 0.3s ease-in-out;
+    filter: brightness(1.5) contrast(1.2);
+}
+
+.sidebar-collapsed .sidebar-logo {
+    opacity: 0;
+    transform: scale(0);
+    pointer-events: none;
+}
+
+.sidebar-toggle-btn-internal {
+    position: absolute;
+    right: 15px;
+    color: white;
+    transition: transform 0.3s ease-in-out, right 0.3s ease-in-out;
+}
+
+.sidebar-collapsed .sidebar-toggle-btn-internal {
+    transform: rotate(180deg);
+    right: 25px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #ddd;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    border-left: 5px solid transparent;
+}
+
+.nav-link:hover {
+    background-color: rgba(184, 92, 56, 0.1);
+    color: white;
+}
+
+.nav-link.active {
+    background-color: var(--oc-rust-dark);
+    color: white;
+    border-left-color: var(--oc-rust);
+}
+
+.nav-link svg {
+    margin-right: 15px;
+    min-width: 24px;
+}
+
+.sidebar-collapsed .nav-link span {
+    opacity: 0;
+    width: 0;
+}
+
+.sidebar-collapsed .nav-link {
+    justify-content: center;
+    padding: 12px 0;
+}
+
+.sidebar-collapsed .nav-link svg {
+    margin-right: 0;
+}
+
+.nav-section-title {
+    color: #888;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 15px 20px 5px;
+}
+
+.sidebar-collapsed .nav-section-title {
+    opacity: 0;
+    height: 0;
+    padding: 0;
+}
+
+.oc-main-content {
+    margin-left: var(--sidebar-width-expanded);
+    transition: margin-left 0.3s ease-in-out;
+}
+
+body.sidebar-collapsed .oc-main-content {
+    margin-left: var(--sidebar-width-collapsed);
+}
+
+/* ================================
+   BOTONES INDUSTRIALES
+================================ */
+.btn-industrial {
+    background-color: var(--oc-rust);
+    color: white;
+    font-weight: 600;
+    padding: 10px 26px;
+    border-radius: 8px;
+    text-transform: uppercase;
+    border: 2px solid var(--oc-rust-dark);
+    box-shadow: 0 3px 0 var(--oc-rust-dark);
+    transition: all 0.2s;
+}
+
+.btn-industrial:hover {
+    background-color: var(--oc-rust-dark);
+    box-shadow: 0 2px 0 var(--oc-gray);
+    transform: translateY(1px);
+}
+
+.btn-industrial:active {
+    transform: translateY(2px);
+}
+
+/* ================================
+   DASHBOARD – TARJETAS
+================================ */
+.btn-create-obra {
+    background-color: transparent;
+    border: 2px solid var(--oc-rust);
+    color: var(--oc-rust);
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    text-transform: uppercase;
+    transition: 0.2s;
+}
+
+.btn-create-obra:hover {
+    background-color: var(--oc-rust);
+    color: white;
+}
+
+.obra-card {
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    transition: all 0.2s ease;
+}
+
+.obra-card:hover {
+    border-color: var(--oc-rust);
+    background-color: #fcfcfc;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.obra-title {
+    color: var(--oc-gray);
+    font-weight: 700;
+    font-size: 1.4rem;
+}
+
+.obra-cost {
+    color: var(--oc-rust);
+    font-weight: 800;
+}
+
+.dashboard-title {
+    color: var(--oc-gray);
+    font-weight: 700;
+    font-size: 1.8rem;
+}
+
+.listado-container {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eee;
+}
+/* ================================
+   NAVBAR SUPERIOR (CORREGIDO)
+================================ */
+.oc-navbar {
+    /* --- ARREGLO DE POSICIÓN --- */
+    margin-left: var(--sidebar-width-expanded); 
+    width: calc(100% - var(--sidebar-width-expanded)); 
+    transition: all 0.3s ease-in-out; 
+
+    /* --- ARREGLO DE ESTILO --- */
+    background-color: rgba(255, 255, 255, 0.7);
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: none;
+    z-index: 50;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px); /* Para Safari */
+}
+
+/* Regla para cuando el sidebar está colapsado */
+body.sidebar-collapsed .oc-navbar {
+    margin-left: var(--sidebar-width-collapsed);
+    width: calc(100% - var(--sidebar-width-collapsed));
+}
+
+.nav-link-item {
+    color: #444;
+    transition: color 0.15s ease-in-out;
+}
+
+.nav-link-item:hover {
+    color: var(--oc-rust);
+}
+
+.dropdown-trigger-btn {
+    /* El botón debe ser transparente */
+    background-color: transparent !important; 
+    
+    color: #333 !important;
+    padding: 0;
+    margin-left: 10px;
+}

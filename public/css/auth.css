@@ -1,0 +1,127 @@
+/* 🎨 Paleta de colores industrial */
+:root {
+    --oc-rust: #B85C38; /* Principal: Terracota/Óxido */
+    --oc-rust-dark: #8C452A; /* Hover: Óxido Oscuro */
+    --oc-gray: #333C45; /* Fondo/Texto: Gris Pizarra Metálico */
+    --oc-light-gray: #f8f8f8; /* Fondo de la app */
+    --oc-font: 'Inter', sans-serif;
+}
+
+/* ⚠️ AJUSTE CRÍTICO: Aseguramos que body y html no tengan márgenes/padding extra y midan 100% */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%; /* Forzamos 100% de la altura del viewport */
+    overflow: hidden; /* Ocultamos el scroll general */
+    font-family: var(--oc-font);
+}
+
+/* 🔲 Contenedor principal para estructura 2 columnas */
+.auth-wrapper {
+    display: flex;
+    height: 100vh; /* Usamos height: 100vh para ocupar exactamente la pantalla visible */
+    width: 100%;
+    background-color: #fff;
+}
+
+/* 📋 Columna izquierda (formulario) */
+.auth-left {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center; 
+    padding: 2rem;
+    background-color: var(--oc-light-gray);
+    
+    /* Permite el scroll interno si el contenido es demasiado grande (solo en esta columna) */
+    overflow-y: auto; 
+    
+    /* Usamos flex-grow: 1 para el manejo en móvil */
+    flex-grow: 1; 
+}
+
+/* 🧱 Contenedor interno del formulario */
+.auth-form-container {
+    width: 100%;
+    max-width: 400px;
+    /* Margin superior e inferior para evitar que el contenido toque los bordes al hacer scroll */
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* 🖼️ Columna derecha (imagen) */
+.auth-right {
+    flex-grow: 1;
+    background-color: var(--oc-gray);
+    overflow: hidden;
+    display: none; /* Oculto por defecto en móviles */
+}
+
+/* 💻 Mostrar imagen en pantallas medianas en adelante */
+@media (min-width: 768px) {
+    .auth-left {
+        width: 40%;
+        padding: 4rem;
+        flex-grow: 0; /* Desactivamos el crecimiento una vez que tiene ancho fijo */
+    }
+
+    .auth-right {
+        display: block;
+        width: 60%;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+}
+
+/* 🧩 Títulos */
+.auth-heading {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--oc-gray);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* ✏️ Campos del formulario */
+.form-control:focus {
+    border-color: var(--oc-rust);
+    box-shadow: 0 0 0 0.25rem rgba(184, 92, 56, 0.25);
+}
+
+/* 🔘 Botones principales */
+.btn-primary {
+    background-color: var(--oc-rust);
+    border-color: var(--oc-rust);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover,
+.btn-primary:active,
+.btn-primary:focus {
+    background-color: var(--oc-rust-dark);
+    border-color: var(--oc-rust-dark);
+}
+
+/* 🔗 Enlaces */
+.text-link,
+.text-link:hover {
+    color: var(--oc-rust);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* ♿ Helper para ocultar texto visualmente */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
